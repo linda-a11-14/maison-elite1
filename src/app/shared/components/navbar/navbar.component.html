@@ -1,0 +1,27 @@
+<nav class="navbar">
+  <a class="nav-logo" routerLink="/">MAISON <span>ÉLITE</span></a>
+
+  <ul class="nav-links">
+    <li><a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{exact:true}">Accueil</a></li>
+    <li><a routerLink="/shop/femme" routerLinkActive="active">Boutique</a></li>
+    <li><a routerLink="/shop/homme" routerLinkActive="active">Homme</a></li>
+    <li><a routerLink="/shop/femme" routerLinkActive="active">Femme</a></li>
+  </ul>
+
+  <div class="nav-actions">
+    @if (auth.isLoggedIn()) {
+      <a class="nav-icon" [routerLink]="auth.isAdmin() ? '/admin' : '/dashboard'" title="Mon compte">
+        👤
+      </a>
+    } @else {
+      <a class="nav-icon" routerLink="/login" title="Se connecter">👤</a>
+    }
+
+    <button class="nav-icon cart-btn" (click)="cart.toggleCart()" title="Panier">
+      🛍
+      @if (cart.totalItems() > 0) {
+        <span class="cart-badge">{{ cart.totalItems() }}</span>
+      }
+    </button>
+  </div>
+</nav>

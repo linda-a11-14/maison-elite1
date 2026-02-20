@@ -1,0 +1,66 @@
+<div class="cart-overlay" [class.open]="cart.isOpen()" (click)="cart.closeCart()">
+  <div class="cart-panel" (click)="$event.stopPropagation()">
+
+    <div class="cart-header">
+      <div class="cart-title">Votre Panier</div>
+      <button class="close-btn" (click)="cart.closeCart()">✕</button>
+    </div>
+
+    <div class="cart-items">
+      @if (cart.items().length === 0) {
+        <div class="cart-empty">
+          <div class="cart-empty-icon">🛍</div>
+          <div class="cart-empty-title">Votre panier est vide</div>
+          <div class="cart-empty-sub">Découvrez nos collections</div>
+          <a class="btn-secondary" routerLink="/shop" (click)="cart.closeCart()" style="margin-top:16px">
+            Explorer la boutique
+          </a>
+        </div>
+      } @else {
+        @for (item of cart.items(); track item.id) {
+          <div class="cart-item">
+            <img [src]="item.img" [alt]="item.name" class="cart-item-img">
+            <div class="cart-item-info">
+              <div class="cart-item-brand">{{ item.brand }}</div>
+              <div class="cart-item-name">{{ item.name }}</div>
+              @if (item.selectedSize) {
+                <div class="cart-item-meta">Taille : {{ item.selectedSize }}</div>
+              }
+              <div class="cart-item-price-row">
+                <span class="cart-item-unit">{{ item.price | currency:'EUR':'symbol':'1.0-0':'fr' }}</span>
+              </div>
+              <div class="qty-control">
+                <button class="qty-btn" (click)="cart.changeQty(item.id, -1, item.selectedSize)">−</button>
+                <span class="qty-num">{{ item.qty }}</span>
+                <button class="qty-btn" (click)="cart.changeQty(item.id, 1, item.selectedSize)">+</button>
+                <button class="remove-btn" (click)="cart.removeFromCart(item.id, item.selectedSize)">✕</button>
+              </div>
+            </div>
+            <div class="cart-item-total">
+              {{ item.price * item.qty | currency:'EUR':'symbol':'1.0-0':'fr' }}
+            </div>
+          </div>
+        }
+      }
+    </div>
+
+    @if (cart.items().length > 0) {
+      <div class="cart-footer">
+        <div class="cart-subtotal">
+          <span class="cart-subtotal-label">Sous-total</span>
+          <span class="cart-subtotal-value">{{ cart.totalPrice() | currency:'EUR':'symbol':'1.2-2':'fr' }}</span>
+        </div>
+        <div class="cart-shipping">Livraison offerte à partir de 150 €</div>
+        <div class="cart-total">
+          <span class="cart-total-label">Total</span>
+          <span class="cart-total-amount">{{ cart.totalPrice() | currency:'EUR':'symbol':'1.2-2':'fr' }}</span>
+        </div>
+        <button class="btn-primary" (click)="checkout()">Commander</button>
+        <button class="btn-secondary" style="margin-top:10px" (click)="cart.closeCart()">
+          Continuer mes achats
+        </button>
+      </div>
+    }
+
+  </div>
+</div>

@@ -1,0 +1,85 @@
+.admin-page {
+  padding-top: 70px;
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: 240px 1fr;
+}
+
+.admin-sidebar {
+  background: #0F0F0F;
+  min-height: calc(100vh - 70px);
+  padding: 28px 0;
+  position: sticky;
+  top: 70px;
+  height: calc(100vh - 70px);
+  overflow-y: auto;
+}
+
+.admin-brand {
+  padding: 0 24px 24px;
+  border-bottom: 1px solid rgba(255,255,255,0.06);
+  margin-bottom: 16px;
+}
+
+.admin-brand-name {
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+  font-weight: 300;
+  letter-spacing: 3px;
+  color: white;
+}
+
+.admin-brand-tag {
+  font-size: 0.6rem;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-top: 2px;
+}
+
+.admin-nav { padding: 0 10px; }
+
+.nav-section {
+  font-size: 0.58rem;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.22);
+  padding: 16px 12px 8px;
+}
+
+.admin-nav-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 11px 14px;
+  cursor: pointer;
+  font-size: 0.75rem;
+  color: rgba(255,255,255,0.45);
+  transition: all 0.2s;
+  text-decoration: none;
+  border-radius: 2px;
+  margin-bottom: 2px;
+
+  &:hover {
+    color: white;
+    background: rgba(255,255,255,0.04);
+  }
+
+  &.active {
+    color: var(--gold);
+    background: rgba(201,169,110,0.08);
+    border-left: 2px solid var(--gold);
+    padding-left: 12px;
+  }
+
+  &.shop-link { color: rgba(255,255,255,0.35); }
+  &.logout-link {
+    color: rgba(201,123,123,0.6);
+    &:hover { color: var(--danger); }
+  }
+}
+
+.admin-content {
+  padding: 48px;
+  background: #F9F7F4;
+}

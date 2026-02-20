@@ -1,0 +1,39 @@
+<div class="dashboard-page">
+
+  <!-- Sidebar -->
+  <aside class="dashboard-sidebar">
+    <div class="dashboard-user">
+      <div class="user-avatar">{{ initials }}</div>
+      <div class="user-name">{{ user?.firstName }} {{ user?.lastName }}</div>
+      <div class="user-email">{{ user?.email }}</div>
+    </div>
+
+    <nav class="sidebar-nav">
+      <a class="nav-item" routerLink="overview" routerLinkActive="active">
+        <span class="nav-icon">◈</span> Vue d'ensemble
+      </a>
+      <a class="nav-item" routerLink="orders" routerLinkActive="active">
+        <span class="nav-icon">▤</span> Mes Commandes
+      </a>
+      <a class="nav-item" routerLink="wishlist" routerLinkActive="active">
+        <span class="nav-icon">♡</span> Favoris
+      </a>
+      <a class="nav-item" routerLink="profile" routerLinkActive="active">
+        <span class="nav-icon">◎</span> Mon Profil
+      </a>
+      <a class="nav-item" routerLink="addresses" routerLinkActive="active">
+        <span class="nav-icon">◉</span> Adresses
+      </a>
+
+      <a class="nav-item logout" routerLink="/" (click)="logout()">
+        <span class="nav-icon">→</span> Déconnexion
+      </a>
+    </nav>
+  </aside>
+
+  <!-- Content -->
+  <div class="dashboard-content">
+    <router-outlet />
+  </div>
+
+</div>

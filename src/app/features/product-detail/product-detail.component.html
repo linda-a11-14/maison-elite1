@@ -1,0 +1,77 @@
+<div class="product-detail-page">
+  @if (product) {
+    <div class="breadcrumb">
+      <a routerLink="/">Accueil</a> /
+      <a [routerLink]="['/shop', product.gender]">{{ product.gender | titlecase }}</a> /
+      <span>{{ product.name }}</span>
+    </div>
+
+    <div class="detail-body">
+      <!-- Gallery -->
+      <div class="detail-gallery">
+        <div class="gallery-main">
+          <img [src]="product.img" [alt]="product.name">
+        </div>
+        <div class="gallery-thumbs">
+          @for (_ of [1,2,3]; track $index) {
+            <div class="thumb">
+              <img [src]="product.img" [alt]="product.name">
+            </div>
+          }
+        </div>
+      </div>
+
+      <!-- Info -->
+      <div class="detail-info">
+        <div class="detail-brand">{{ product.brand }}</div>
+        <h1 class="detail-name">{{ product.name }}</h1>
+
+        <div class="detail-price">
+          <span class="price-main">{{ product.price | currency:'EUR':'symbol':'1.0-0':'fr' }}</span>
+          @if (product.oldPrice) {
+            <span class="price-old">{{ product.oldPrice | currency:'EUR':'symbol':'1.0-0':'fr' }}</span>
+          }
+        </div>
+
+        <p class="detail-desc">{{ product.desc }}</p>
+
+        <div class="size-section">
+          <div class="size-label">
+            Taille — <strong>{{ selectedSize ?? 'Sélectionnez' }}</strong>
+          </div>
+          <div class="size-options">
+            @for (size of product.sizes; track size) {
+              <button class="size-btn"
+                [class.selected]="selectedSize === size"
+                (click)="selectSize(size)">
+                {{ size }}
+              </button>
+            }
+          </div>
+        </div>
+
+        <div class="detail-actions">
+          <button class="btn-primary" (click)="addToCart()">Ajouter au panier</button>
+          <button class="btn-secondary" (click)="addToWishlist()">Ajouter aux favoris</button>
+        </div>
+
+        <div class="detail-features">
+          <div class="feature-item">
+            <span class="feature-icon">🚚</span>
+            <span>Livraison offerte dès 150 €</span>
+          </div>
+          <div class="feature-item">
+            <span class="feature-icon">↩</span>
+            <span>Retour gratuit sous 30 jours</span>
+          </div>
+          <div class="feature-item">
+            <span class="feature-icon">✦</span>
+            <span>Authenticité garantie</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  } @else {
+    <div class="not-found">Produit introuvable</div>
+  }
+</div>

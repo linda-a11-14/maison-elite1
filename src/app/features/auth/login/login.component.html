@@ -1,0 +1,55 @@
+<div class="auth-page">
+
+  <!-- Visual Side -->
+  <div class="auth-visual">
+    <div class="auth-pattern"></div>
+    <div class="auth-visual-content">
+      <div class="auth-quote">
+        « Le style est une façon d'affirmer qui vous êtes sans avoir à parler »
+      </div>
+      <div class="auth-quote-author">— Rachel Zoe</div>
+    </div>
+  </div>
+
+  <!-- Form Side -->
+  <div class="auth-form-side">
+    <a class="auth-logo" routerLink="/">MAISON <span>ÉLITE</span></a>
+
+    <div class="auth-title">Bon retour</div>
+    <div class="auth-sub">Connectez-vous à votre espace personnel</div>
+
+    <!-- Demo hint -->
+    <div class="demo-hint">
+      <strong>Demo :</strong><br>
+      Client → sophie&#64;email.com / 123456<br>
+      Admin → admin&#64;maisonelite.com / admin123
+    </div>
+
+    @if (error) {
+      <div class="form-error">{{ error }}</div>
+    }
+
+    <form (ngSubmit)="onSubmit()">
+      <div class="form-group">
+        <label class="form-label">Adresse e-mail</label>
+        <input class="form-input" type="email" placeholder="votre@email.com"
+          [(ngModel)]="email" name="email" autocomplete="email">
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Mot de passe</label>
+        <input class="form-input" type="password" placeholder="••••••••"
+          [(ngModel)]="password" name="password" autocomplete="current-password">
+      </div>
+
+      <button class="btn-primary" type="submit" [disabled]="isLoading">
+        {{ isLoading ? 'Connexion...' : 'Se connecter' }}
+      </button>
+    </form>
+
+    <div class="auth-switch">
+      Pas encore membre ? <a class="auth-link" routerLink="/register">Créer un compte</a>
+    </div>
+  </div>
+
+</div>

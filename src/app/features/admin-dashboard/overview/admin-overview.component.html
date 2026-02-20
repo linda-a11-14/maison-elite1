@@ -1,0 +1,97 @@
+<div class="admin-overview animate-fade-in-up">
+
+  <div class="admin-header">
+    <h1 class="admin-title">Tableau de bord</h1>
+    <p class="admin-sub">Bienvenue, Admin · Jeudi 19 Février 2026</p>
+  </div>
+
+  <!-- KPIs -->
+  <div class="kpi-grid">
+    <div class="kpi-card">
+      <div class="kpi-label">Chiffre d'affaires</div>
+      <div class="kpi-value">148.2K €</div>
+      <div class="kpi-trend up">↑ +12.4% ce mois</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">Commandes</div>
+      <div class="kpi-value">842</div>
+      <div class="kpi-trend up">↑ +8.1% ce mois</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">Clients actifs</div>
+      <div class="kpi-value">3 241</div>
+      <div class="kpi-trend up">↑ +5.2% ce mois</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">Panier moyen</div>
+      <div class="kpi-value">176 €</div>
+      <div class="kpi-trend down">↓ -2.1% ce mois</div>
+    </div>
+  </div>
+
+  <!-- Chart + Donut -->
+  <div class="charts-row">
+    <div class="admin-card chart-card">
+      <div class="card-title">Ventes — 12 derniers mois (K€)</div>
+      <div class="bar-chart">
+        @for (v of chartValues; track v; let i = $index) {
+          <div class="bar-col">
+            <div class="bar-wrap">
+              <div class="bar-fill" [style.height]="barHeight(v)" [title]="v + 'K€'">
+                <span class="bar-tooltip">{{ v }}K</span>
+              </div>
+            </div>
+            <div class="bar-label">{{ months[i] }}</div>
+          </div>
+        }
+      </div>
+    </div>
+
+    <div class="admin-card donut-card">
+      <div class="card-title">Répartition</div>
+      <svg class="donut-svg" viewBox="0 0 120 120">
+        <circle cx="60" cy="60" r="45" fill="none" stroke="#E8E4DF" stroke-width="16"/>
+        <circle cx="60" cy="60" r="45" fill="none" stroke="#C9A96E" stroke-width="16"
+          stroke-dasharray="170 113" stroke-dashoffset="0" transform="rotate(-90,60,60)"/>
+        <circle cx="60" cy="60" r="45" fill="none" stroke="#D4A5A5" stroke-width="16"
+          stroke-dasharray="85 198" stroke-dashoffset="-170" transform="rotate(-90,60,60)"/>
+      </svg>
+      <div class="donut-legend">
+        <div class="legend-item"><span class="dot gold"></span> Femme 60%</div>
+        <div class="legend-item"><span class="dot rose"></span> Homme 30%</div>
+        <div class="legend-item"><span class="dot gray"></span> Autres 10%</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Recent orders -->
+  <div class="admin-card">
+    <div class="card-title">Commandes récentes</div>
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>Commande</th><th>Client</th><th>Date</th>
+          <th>Montant</th><th>Statut</th><th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (order of recentOrders; track order.id) {
+          <tr>
+            <td>{{ order.id }}</td>
+            <td>{{ order.clientName }}</td>
+            <td>{{ order.date }}</td>
+            <td>{{ order.total }} €</td>
+            <td><span class="status-badge" [class]="order.status">{{ statusLabel(order.status) }}</span></td>
+            <td style="display:flex;gap:6px;">
+              <button class="action-btn view" (click)="toast.info('Détails de ' + order.id)">Voir</button>
+              @if (order.status === 'processing') {
+                <button class="action-btn delete" (click)="toast.error('Commande annulée')">Annuler</button>
+              }
+            </td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+
+</div>

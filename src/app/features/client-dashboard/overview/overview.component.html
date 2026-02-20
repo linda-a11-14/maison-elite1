@@ -1,0 +1,57 @@
+<div class="overview animate-fade-in-up">
+  <div class="dash-header">
+    <h1 class="dash-greeting">Bonjour, {{ user?.firstName }} ✦</h1>
+    <p class="dash-sub">Voici un aperçu de votre espace personnel</p>
+  </div>
+
+  <div class="stats-grid">
+    <div class="stat-card">
+      <div class="stat-label">Commandes</div>
+      <div class="stat-value">{{ user?.totalOrders }}</div>
+      <div class="stat-change">+2 ce mois</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">Total dépensé</div>
+      <div class="stat-value">{{ user?.totalSpent?.toLocaleString('fr-FR') }} €</div>
+      <div class="stat-change">+320 € ce mois</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">Favoris</div>
+      <div class="stat-value">7</div>
+      <div class="stat-change">Articles sauvegardés</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">Points fidélité</div>
+      <div class="stat-value">{{ user?.loyaltyPoints }}</div>
+      <div class="stat-change">≈ {{ (user?.loyaltyPoints ?? 0) / 10 }} € de réduction</div>
+    </div>
+  </div>
+
+  <div class="section-header">
+    <h2 class="section-title">Commandes récentes</h2>
+    <a class="action-btn view" routerLink="../orders">Voir tout</a>
+  </div>
+
+  <table class="data-table">
+    <thead>
+      <tr>
+        <th>N° Commande</th>
+        <th>Date</th>
+        <th>Articles</th>
+        <th>Total</th>
+        <th>Statut</th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (order of recentOrders; track order.id) {
+        <tr>
+          <td>{{ order.id }}</td>
+          <td>{{ order.date }}</td>
+          <td>{{ order.items.length }} article(s)</td>
+          <td>{{ order.total }} €</td>
+          <td><span class="status-badge" [class]="order.status">{{ statusLabel(order.status) }}</span></td>
+        </tr>
+      }
+    </tbody>
+  </table>
+</div>

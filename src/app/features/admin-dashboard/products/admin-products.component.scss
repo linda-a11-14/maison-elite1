@@ -1,0 +1,47 @@
+.page-header {
+  display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 28px;
+}
+.admin-title { font-family: var(--font-display); font-size: 2rem; font-weight: 300; }
+.admin-sub { font-size: 0.8rem; color: var(--slate); }
+
+.toolbar { display: flex; gap: 14px; margin-bottom: 20px; }
+
+.admin-card { background: white; padding: 24px; border: 1px solid rgba(0,0,0,0.06); }
+
+.product-thumb {
+  width: 42px; height: 54px;
+  object-fit: cover; background: var(--light-gray);
+}
+.product-name-cell { font-weight: 500; font-size: 0.85rem; }
+.product-brand-cell { font-size: 0.72rem; color: var(--slate); }
+.price-main-cell { font-weight: 600; font-size: 0.85rem; display: block; }
+.price-old-cell { font-size: 0.72rem; color: #aaa; text-decoration: line-through; }
+.actions-cell { display: flex; gap: 6px; }
+
+/* Modal */
+.modal-overlay {
+  position: fixed; inset: 0; z-index: 3000;
+  background: rgba(26,26,26,0.55);
+  display: flex; align-items: center; justify-content: center;
+}
+.modal {
+  background: var(--cream); width: 520px; max-height: 90vh; overflow-y: auto;
+  animation: fadeIn 0.2s ease;
+}
+.modal-header {
+  padding: 24px 28px;
+  border-bottom: 1px solid var(--light-gray);
+  display: flex; justify-content: space-between; align-items: center;
+}
+.modal-title { font-family: var(--font-display); font-size: 1.5rem; font-weight: 300; }
+.close-btn {
+  width: 34px; height: 34px; border: 1px solid var(--light-gray); background: white;
+  cursor: pointer; font-size: 0.85rem;
+  &:hover { background: var(--charcoal); color: white; }
+}
+.modal-body { padding: 24px 28px; }
+.two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.modal-footer {
+  padding: 18px 28px; border-top: 1px solid var(--light-gray);
+  display: flex; gap: 10px; justify-content: flex-end;
+}

@@ -1,0 +1,106 @@
+.auth-page {
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+}
+
+.auth-visual {
+  background: var(--charcoal);
+  position: relative;
+  overflow: hidden;
+}
+
+.auth-pattern {
+  position: absolute; inset: 0;
+  background:
+    radial-gradient(circle at 25% 40%, rgba(201,169,110,0.18) 0%, transparent 55%),
+    radial-gradient(circle at 75% 70%, rgba(212,165,165,0.1) 0%, transparent 45%);
+}
+
+.auth-visual-content {
+  position: absolute; inset: 0;
+  display: flex; flex-direction: column;
+  justify-content: flex-end;
+  padding: 64px;
+}
+
+.auth-quote {
+  font-family: var(--font-display);
+  font-size: 2.6rem;
+  font-weight: 300;
+  font-style: italic;
+  color: white;
+  line-height: 1.25;
+  margin-bottom: 20px;
+}
+
+.auth-quote-author {
+  font-size: 0.72rem;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+
+.auth-form-side {
+  display: flex; flex-direction: column;
+  justify-content: center;
+  padding: 72px 68px;
+  background: var(--cream);
+}
+
+.auth-logo {
+  font-family: var(--font-display);
+  font-size: 1.7rem;
+  font-weight: 300;
+  letter-spacing: 4px;
+  color: var(--charcoal);
+  margin-bottom: 52px;
+  text-decoration: none;
+
+  span { color: var(--gold); }
+}
+
+.auth-title {
+  font-family: var(--font-display);
+  font-size: 2.5rem;
+  font-weight: 300;
+  margin-bottom: 6px;
+}
+
+.auth-sub {
+  font-size: 0.82rem;
+  color: var(--slate);
+  margin-bottom: 28px;
+}
+
+.demo-hint {
+  font-size: 0.72rem;
+  color: var(--slate);
+  background: rgba(201,169,110,0.08);
+  border-left: 2px solid var(--gold);
+  padding: 10px 14px;
+  margin-bottom: 20px;
+  line-height: 1.8;
+}
+
+.form-error {
+  background: rgba(201,123,123,0.1);
+  border-left: 2px solid var(--danger);
+  color: var(--danger);
+  padding: 10px 14px;
+  font-size: 0.8rem;
+  margin-bottom: 16px;
+}
+
+.auth-switch {
+  margin-top: 24px;
+  font-size: 0.82rem;
+  color: var(--slate);
+  text-align: center;
+}
+
+.auth-link {
+  color: var(--gold);
+  text-decoration: underline;
+  cursor: pointer;
+}

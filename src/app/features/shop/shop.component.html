@@ -1,0 +1,102 @@
+<div class="shop-page">
+
+  <!-- Header -->
+  <div class="shop-header">
+    <div class="shop-title-group">
+      <div class="shop-tag">Collection 2025</div>
+      <h1 class="shop-title">
+        {{ currentGender === 'femme' ? 'Femme' : 'Homme' }}
+      </h1>
+    </div>
+
+    <div class="category-tabs">
+      <button class="cat-tab" [class.active]="currentGender === 'femme'" (click)="setGender('femme')">
+        Femme
+      </button>
+      <button class="cat-tab" [class.active]="currentGender === 'homme'" (click)="setGender('homme')">
+        Homme
+      </button>
+    </div>
+  </div>
+
+  <div class="shop-body">
+
+    <!-- FILTERS SIDEBAR -->
+    <aside class="filters-sidebar">
+
+      <div class="filter-section">
+        <div class="filter-title">Trier par</div>
+        <select class="form-select" (change)="onSortChange($any($event.target).value)">
+          @for (opt of sortOptions; track opt.value) {
+            <option [value]="opt.value">{{ opt.label }}</option>
+          }
+        </select>
+      </div>
+
+      <div class="filter-section">
+        <div class="filter-title">Prix maximum</div>
+        <div class="price-range">
+          <div class="range-labels">
+            <span>0 €</span>
+            <span>{{ productService.priceMax() }} €</span>
+          </div>
+          <input type="range" min="0" max="1200" step="50"
+            [value]="productService.priceMax()"
+            (input)="onPriceChange($any($event.target).value)">
+        </div>
+      </div>
+
+      <div class="filter-section">
+        <div class="filter-title">Catégorie</div>
+        <div class="filter-options">
+          @for (cat of categories; track cat) {
+            <label class="filter-option">
+              <input type="checkbox"
+                [checked]="isCategoryChecked(cat)"
+                (change)="onCategoryChange(cat, $any($event.target).checked)">
+              <span>{{ cat | titlecase }}</span>
+            </label>
+          }
+        </div>
+      </div>
+
+      <div class="filter-section">
+        <div class="filter-title">Disponibilité</div>
+        <div class="filter-options">
+          <label class="filter-option"><input type="checkbox"> <span>En stock</span></label>
+          <label class="filter-option"><input type="checkbox"> <span>En promotion</span></label>
+          <label class="filter-option"><input type="checkbox"> <span>Nouveautés</span></label>
+        </div>
+      </div>
+
+    </aside>
+
+    <!-- PRODUCTS AREA -->
+    <div class="products-area">
+
+      <div class="products-toolbar">
+        <span class="products-count">
+          {{ productService.filteredProducts().length }} article{{ productService.filteredProducts().length > 1 ? 's' : '' }}
+        </span>
+        <div class="view-toggles">
+          <button class="view-btn" [class.active]="viewMode === 'grid'" (click)="viewMode = 'grid'">⊞</button>
+          <button class="view-btn" [class.active]="viewMode === 'list'" (click)="viewMode = 'list'">☰</button>
+        </div>
+      </div>
+
+      <div class="products-grid stagger" [class.list-view]="viewMode === 'list'">
+        @for (product of productService.filteredProducts(); track product.id; let i = $index) {
+          <app-product-card [product]="product" [animationDelay]="i * 60" />
+        }
+        @empty {
+          <div class="no-products">
+            <div class="no-products-icon">🔍</div>
+            <div class="no-products-title">Aucun produit trouvé</div>
+            <div class="no-products-sub">Essayez d'ajuster vos filtres</div>
+          </div>
+        }
+      </div>
+
+    </div>
+  </div>
+</div>

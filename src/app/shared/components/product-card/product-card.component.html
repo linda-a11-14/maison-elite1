@@ -1,0 +1,31 @@
+<div class="product-card animate-fade-in-up" [style.animation-delay]="animationDelay + 'ms'">
+  <a [routerLink]="['/product', product.id]" class="card-link">
+    <div class="product-image-wrap">
+      <img [src]="product.img" [alt]="product.name" loading="lazy">
+
+      @if (product.badge) {
+        <div class="product-badge" [class]="product.badge">
+          {{ product.badge === 'new' ? 'Nouveau' : 'Soldes' }}
+        </div>
+      }
+
+      <div class="product-actions-overlay">
+        <button class="btn-overlay primary" (click)="addToCart($event)">Ajouter</button>
+        <a class="btn-overlay" [routerLink]="['/product', product.id]">Voir</a>
+      </div>
+
+      <button class="wishlist-btn" (click)="addToWishlist($event)" title="Ajouter aux favoris">♡</button>
+    </div>
+
+    <div class="product-info">
+      <div class="product-brand">{{ product.brand }}</div>
+      <div class="product-name">{{ product.name }}</div>
+      <div class="product-price">
+        <span class="price-current">{{ product.price | currency:'EUR':'symbol':'1.0-0':'fr' }}</span>
+        @if (product.oldPrice) {
+          <span class="price-old">{{ product.oldPrice | currency:'EUR':'symbol':'1.0-0':'fr' }}</span>
+        }
+      </div>
+    </div>
+  </a>
+</div>

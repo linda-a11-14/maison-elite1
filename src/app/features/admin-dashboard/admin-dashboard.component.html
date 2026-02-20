@@ -1,0 +1,32 @@
+<div class="admin-page">
+
+  <!-- Sidebar -->
+  <aside class="admin-sidebar">
+    <div class="admin-brand">
+      <div class="admin-brand-name">MAISON ÉLITE</div>
+      <div class="admin-brand-tag">Administration</div>
+    </div>
+
+    <nav class="admin-nav">
+      <div class="nav-section">Principal</div>
+      <a class="admin-nav-item" routerLink="overview" routerLinkActive="active">◈ Tableau de bord</a>
+      <a class="admin-nav-item" routerLink="products" routerLinkActive="active">▤ Produits</a>
+      <a class="admin-nav-item" routerLink="orders" routerLinkActive="active">◉ Commandes</a>
+      <a class="admin-nav-item" routerLink="clients" routerLinkActive="active">◎ Clients</a>
+
+      <div class="nav-section">Analyse</div>
+      <a class="admin-nav-item" routerLink="analytics" routerLinkActive="active">▧ Statistiques</a>
+      <a class="admin-nav-item" routerLink="inventory" routerLinkActive="active">▦ Inventaire</a>
+
+      <div class="nav-section">Paramètres</div>
+      <a class="admin-nav-item shop-link" routerLink="/">→ Retour boutique</a>
+      <a class="admin-nav-item logout-link" routerLink="/" (click)="logout()">⎋ Déconnexion</a>
+    </nav>
+  </aside>
+
+  <!-- Content -->
+  <div class="admin-content">
+    <router-outlet />
+  </div>
+
+</div>

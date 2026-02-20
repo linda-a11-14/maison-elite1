@@ -1,0 +1,95 @@
+<div class="animate-fade-in-up">
+
+  <div class="page-header">
+    <div>
+      <h1 class="admin-title">Gestion Produits</h1>
+      <p class="admin-sub">{{ products.length }} produits · 2 catégories</p>
+    </div>
+    <button class="action-btn add" (click)="showModal = true">+ Nouveau Produit</button>
+  </div>
+
+  <div class="toolbar">
+    <input class="form-input" placeholder="Rechercher un produit..." [(ngModel)]="searchTerm" style="max-width:280px">
+    <select class="form-select" [(ngModel)]="genderFilter" style="width:160px">
+      <option value="">Toutes catégories</option>
+      <option value="femme">Femme</option>
+      <option value="homme">Homme</option>
+    </select>
+  </div>
+
+  <div class="admin-card">
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th></th><th>Produit</th><th>Catégorie</th>
+          <th>Prix</th><th>Stock</th><th>Statut</th><th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (p of products; track p.id) {
+          <tr>
+            <td><img [src]="p.img" [alt]="p.name" class="product-thumb"></td>
+            <td>
+              <div class="product-name-cell">{{ p.name }}</div>
+              <div class="product-brand-cell">{{ p.brand }}</div>
+            </td>
+            <td>{{ p.gender | titlecase }} · {{ p.category }}</td>
+            <td>
+              <span class="price-main-cell">{{ p.price }} €</span>
+              @if (p.oldPrice) {
+                <span class="price-old-cell">{{ p.oldPrice }} €</span>
+              }
+            </td>
+            <td>{{ p.stock }} pcs</td>
+            <td>
+              <span class="status-badge" [class]="p.stock === 0 ? 'cancelled' : p.stock < 5 ? 'processing' : 'delivered'">
+                {{ p.stock === 0 ? 'Rupture' : p.stock < 5 ? 'Faible' : 'En stock' }}
+              </span>
+            </td>
+            <td class="actions-cell">
+              <button class="action-btn edit" (click)="toast.info('Édition : ' + p.name)">Modifier</button>
+              <button class="action-btn delete" (click)="toast.error(p.name + ' supprimé')">Supprimer</button>
+            </td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Modal -->
+  @if (showModal) {
+    <div class="modal-overlay" (click)="showModal = false">
+      <div class="modal" (click)="$event.stopPropagation()">
+        <div class="modal-header">
+          <h2 class="modal-title">Nouveau Produit</h2>
+          <button class="close-btn" (click)="showModal = false">✕</button>
+        </div>
+        <div class="modal-body">
+          <div class="two-col">
+            <div class="form-group" style="grid-column:1/-1">
+              <label class="form-label">Nom du produit</label>
+              <input class="form-input" placeholder="Ex: Robe Midi Fleurie">
+            </div>
+            <div class="form-group">
+              <label class="form-label">Catégorie</label>
+              <select class="form-select"><option>Femme — Robe</option><option>Homme — Costume</option></select>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Prix (€)</label>
+              <input class="form-input" type="number" placeholder="280">
+            </div>
+            <div class="form-group" style="grid-column:1/-1">
+              <label class="form-label">Description</label>
+              <textarea class="form-input" rows="3" placeholder="Description..."></textarea>
+            </div>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button class="action-btn view" (click)="showModal = false">Annuler</button>
+          <button class="action-btn add" (click)="showModal = false; toast.success('Produit créé !')">Créer</button>
+        </div>
+      </div>
+    </div>
+  }
+
+</div>
